@@ -28,7 +28,7 @@ Flat, 6-task implementation plan for a plain HTML/JS weather app served by a Pow
   - Report any visual or functional issues before proceeding to task 5
   - _Requirements: 1.1, 1.2, 2.2, 4.2, 4.3_
 
-- [ ] 5. Add error handling, edge cases, and loading state polish
+- [x] 5. Add error handling, edge cases, and loading state polish
   - Validate that submitting an empty or whitespace-only city name shows "Please enter a city name." and makes no network request; clear the error region and forecast table at the start of every new lookup
   - Wire up all error messages: "City not found…" (zero geocoder results), "Unable to reach the geocoding service…" (geocoder network failure), "Weather data is unavailable for this location." (NWS 4xx/5xx), "No forecast data is available for this location." (no daytime periods), "An unexpected error occurred. Please try again." (unhandled exception via outer `try/catch`)
   - Ensure `setLoading(true)` disables `#search-btn` and shows `#loading`; `setLoading(false)` in the `finally` block re-enables the button and hides the indicator regardless of outcome
