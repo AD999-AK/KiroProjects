@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Auto Git Add and Commit",
+  "description": "Automatically stages all file changes and commits them to the current git branch after agent work completes.",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "git add -A && git commit -m \"Auto-commit: save all file updates\""
+  }
+}
