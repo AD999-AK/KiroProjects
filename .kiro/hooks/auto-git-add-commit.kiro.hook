@@ -8,7 +8,8 @@
   },
   "then": {
     "type": "runCommand",
-    "command": "git add -A && git commit -m \"Auto-commit: save all file updates\""
+    "command": "git add -A && git commit -m \"Auto-commit: save all file updates\"",
+    "timeout": 60
   },
   "workspaceFolderName": "KiroProjects",
   "shortName": "auto-git-add-commit"
