@@ -1,15 +1,15 @@
 // app.js — Weather App core logic
 
 // ── API constants ──────────────────────────────────────────────────────────────
-const CENSUS_BASE = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress';
-const NWS_BASE    = 'https://api.weather.gov';
-const NWS_HEADERS = { 'User-Agent': 'WeatherApp/1.0' };
+const NOMINATIM_BASE = '/geocode';   // proxied through local server to avoid CORS
+const NWS_BASE       = 'https://api.weather.gov';
+const NWS_HEADERS    = { 'User-Agent': 'WeatherApp/1.0' };
 
 // ── geocodeCity ────────────────────────────────────────────────────────────────
-// Calls the US Census Geocoding API.
+// Calls the local geocoding proxy (which forwards to Nominatim server-side).
 // Returns { lat, lon, displayName } or throws an error with a user-facing message.
 async function geocodeCity(cityName) {
-  const url = `${CENSUS_BASE}?address=${encodeURIComponent(cityName)}&benchmark=Public_AR_Current&format=json`;
+  const url = `${NOMINATIM_BASE}?q=${encodeURIComponent(cityName)}`;
 
   let response;
   try {
@@ -27,19 +27,18 @@ async function geocodeCity(cityName) {
   }
 
   const data = await response.json();
-  const matches = data?.result?.addressMatches;
 
-  if (!matches || matches.length === 0) {
+  if (!data || data.length === 0) {
     const err = new Error('City not found. Please check the spelling and try again.');
     err.type = 'city_not_found';
     throw err;
   }
 
-  const match = matches[0];
+  const match = data[0];
   return {
-    lat: match.coordinates.y,
-    lon: match.coordinates.x,
-    displayName: match.matchedAddress
+    lat: parseFloat(match.lat),
+    lon: parseFloat(match.lon),
+    displayName: match.display_name
   };
 }
 
@@ -312,7 +311,7 @@ if (typeof module !== 'undefined') {
     setLoading,
     showError,
     clearUI,
-    CENSUS_BASE,
+    NOMINATIM_BASE,
     NWS_BASE,
     NWS_HEADERS
   };

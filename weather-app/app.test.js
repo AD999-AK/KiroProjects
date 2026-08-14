@@ -10,7 +10,7 @@ const {
   filterDaytimePeriods,
   buildForecastTable,
   handleSearch,
-  CENSUS_BASE,
+  NOMINATIM_BASE,
   NWS_BASE,
   NWS_HEADERS
 } = require('./app.js');
@@ -79,10 +79,10 @@ describe('Property 2: URL construction', () => {
           const capturedUrls = [];
           global.fetch = jest.fn((url) => {
             capturedUrls.push(typeof url === 'string' ? url : url.url || String(url));
-            // Return a response that stops the pipeline (city not found)
+            // Return a Nominatim-shaped empty result to stop the pipeline (city not found)
             return Promise.resolve({
               ok: true,
-              json: () => Promise.resolve({ result: { addressMatches: [] } })
+              json: () => Promise.resolve([])
             });
           });
 
@@ -93,9 +93,8 @@ describe('Property 2: URL construction', () => {
           // handleSearch trims the city before encoding, so compare against trimmed value
           expect(capturedUrls.length).toBeGreaterThan(0);
           const censusUrl = capturedUrls[0];
-          expect(censusUrl).toContain('geocoding.geo.census.gov');
+          expect(censusUrl).toContain('nominatim.openstreetmap.org');
           expect(censusUrl).toContain(encodeURIComponent(city.trim()));
-          expect(censusUrl).toContain('benchmark=Public_AR_Current');
           expect(censusUrl).toContain('format=json');
         }
       ),
@@ -115,17 +114,14 @@ describe('Property 2: URL construction', () => {
             const urlStr = typeof url === 'string' ? url : String(url);
             capturedUrls.push(urlStr);
 
-            if (urlStr.includes('geocoding.geo.census.gov')) {
+            if (urlStr.includes('nominatim.openstreetmap.org')) {
               return Promise.resolve({
                 ok: true,
-                json: () => Promise.resolve({
-                  result: {
-                    addressMatches: [{
-                      matchedAddress: 'Test City',
-                      coordinates: { x: lon, y: lat }
-                    }]
-                  }
-                })
+                json: () => Promise.resolve([{
+                  lat: String(lat),
+                  lon: String(lon),
+                  display_name: 'Test City'
+                }])
               });
             }
 
@@ -171,17 +167,14 @@ describe('Property 3: User-Agent header', () => {
               nwsCallOptions.push(opts || {});
             }
 
-            if (urlStr.includes('geocoding.geo.census.gov')) {
+            if (urlStr.includes('nominatim.openstreetmap.org')) {
               return Promise.resolve({
                 ok: true,
-                json: () => Promise.resolve({
-                  result: {
-                    addressMatches: [{
-                      matchedAddress: 'Test City',
-                      coordinates: { x: lon, y: lat }
-                    }]
-                  }
-                })
+                json: () => Promise.resolve([{
+                  lat: String(lat),
+                  lon: String(lon),
+                  display_name: 'Test City'
+                }])
               });
             }
 

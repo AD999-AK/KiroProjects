@@ -57,6 +57,32 @@ try {
         $relativePath = $urlPath.TrimStart("/")
         $filePath = Join-Path $scriptDir $relativePath
 
+        # ── Geocoding proxy (/geocode?q=...) ──────────────────────────────────────
+        # Proxies Nominatim requests server-side to avoid browser CORS restrictions.
+        if ($urlPath -eq "/geocode") {
+            $query = $request.Url.Query  # e.g. ?q=Chicago%2C+IL
+            $nominatimUrl = "https://nominatim.openstreetmap.org/search" + $query + "&format=json&limit=1&countrycodes=us"
+            try {
+                $wc = New-Object System.Net.WebClient
+                $wc.Headers.Add("User-Agent", "WeatherApp/1.0")
+                $wc.Headers.Add("Accept", "application/json")
+                $jsonStr = $wc.DownloadString($nominatimUrl)
+                $body = [System.Text.Encoding]::UTF8.GetBytes($jsonStr)
+                $response.ContentType     = "application/json"
+                $response.ContentLength64 = $body.Length
+                $response.StatusCode      = 200
+                $response.OutputStream.Write($body, 0, $body.Length)
+            } catch {
+                $errBody = [System.Text.Encoding]::UTF8.GetBytes('[]')
+                $response.StatusCode      = 502
+                $response.ContentType     = "application/json"
+                $response.ContentLength64 = $errBody.Length
+                $response.OutputStream.Write($errBody, 0, $errBody.Length)
+            }
+            $response.OutputStream.Close()
+            continue
+        }
+
         if (Test-Path $filePath -PathType Leaf) {
             $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
             $contentType = $contentTypes[$ext]
