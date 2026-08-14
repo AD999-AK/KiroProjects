@@ -1,0 +1,143 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  background-color: #f0f4f8;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ===== Layout ===== */
+.container {
+  width: 100%;
+  max-width: 800px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.25rem;
+  color: #1a3a5c;
+}
+
+h2#city-heading {
+  font-size: 1.3rem;
+  margin: 1.25rem 0 0.75rem;
+  color: #1a3a5c;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#city-input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #aab;
+  border-radius: 4px;
+}
+
+#city-input:focus {
+  outline: 2px solid #3a7bd5;
+  border-color: #3a7bd5;
+}
+
+#search-btn {
+  padding: 0.55rem 1.2rem;
+  font-size: 1rem;
+  background-color: #3a7bd5;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#search-btn:hover:not(:disabled) {
+  background-color: #2a5faa;
+}
+
+#search-btn:disabled {
+  background-color: #94aecf;
+  cursor: not-allowed;
+}
+
+/* ===== Loading State ===== */
+.loading {
+  font-size: 0.95rem;
+  color: #555;
+  padding: 0.5rem 0;
+  font-style: italic;
+}
+
+/* ===== Error Region ===== */
+.error {
+  background-color: #fff3cd;
+  border: 2px solid #e6a817;
+  color: #7a4f00;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+/* ===== Forecast Table ===== */
+#forecast-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  background-color: #fff;
+  border: 1px solid #ccd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#forecast-table th,
+#forecast-table td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid #dde;
+}
+
+#forecast-table th {
+  background-color: #1a3a5c;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Alternating row shading */
+#forecast-table tbody tr:nth-child(odd) {
+  background-color: #f7f9fc;
+}
+
+#forecast-table tbody tr:nth-child(even) {
+  background-color: #edf2f9;
+}
+
+#forecast-table tbody tr:hover {
+  background-color: #d9e5f5;
+}
+
+#forecast-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Icon column — slightly larger text */
+#forecast-table td:nth-child(2) {
+  font-size: 1.4rem;
+  text-align: center;
+}

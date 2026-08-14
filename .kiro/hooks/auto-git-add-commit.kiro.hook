@@ -9,5 +9,7 @@
   "then": {
     "type": "runCommand",
     "command": "git add -A && git commit -m \"Auto-commit: save all file updates\""
-  }
+  },
+  "workspaceFolderName": "KiroProjects",
+  "shortName": "auto-git-add-commit"
 }
