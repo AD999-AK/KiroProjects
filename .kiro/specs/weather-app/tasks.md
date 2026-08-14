@@ -34,7 +34,7 @@ Flat, 6-task implementation plan for a plain HTML/JS weather app served by a Pow
   - Ensure `setLoading(true)` disables `#search-btn` and shows `#loading`; `setLoading(false)` in the `finally` block re-enables the button and hides the indicator regardless of outcome
   - _Requirements: 2.3, 2.4, 3.2, 3.3, 3.5, 4.6, 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 6. Write property-based tests using fast-check (Properties 1–6)
+- [x] 6. Write property-based tests using fast-check (Properties 1–6)
   - Install `fast-check` as a dev dependency and create `app.test.js` (or equivalent); each test must be tagged with a comment in the format `// Feature: weather-app, Property {N}: {property_text}`
   - **Property 1: Whitespace rejection** — generator: `fc.stringOf(fc.char().filter(c => /\s/.test(c)))`; assertion: error message shown, `fetch` not called — **Validates: Requirements 2.3**
   - **Property 2: URL construction** — generator: `fc.string()` for city, `fc.tuple(fc.float(), fc.float())` for lat/lon; assertion: Census URL contains encoded city + required params, NWS URL matches `https://api.weather.gov/points/{lat},{lon}` — **Validates: Requirements 3.1, 3.4**

@@ -286,13 +286,34 @@ async function handleSearch(event) {
 }
 
 // ── Event wiring ───────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  const btn   = document.getElementById('search-btn');
-  const input = document.getElementById('city-input');
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn   = document.getElementById('search-btn');
+    const input = document.getElementById('city-input');
 
-  btn.addEventListener('click', handleSearch);
+    btn.addEventListener('click', handleSearch);
 
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') handleSearch(e);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleSearch(e);
+    });
   });
-});
+}
+
+// ── Exports (for testing only) ─────────────────────────────────────────────────
+if (typeof module !== 'undefined') {
+  module.exports = {
+    mapConditionIcon,
+    filterDaytimePeriods,
+    buildForecastTable,
+    handleSearch,
+    geocodeCity,
+    fetchNWSPoints,
+    fetchForecast,
+    setLoading,
+    showError,
+    clearUI,
+    CENSUS_BASE,
+    NWS_BASE,
+    NWS_HEADERS
+  };
+}
