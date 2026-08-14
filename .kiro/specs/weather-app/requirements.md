@@ -2,7 +2,7 @@
 
 ## Introduction
 
-A simple front-end weather application built with HTML and JavaScript. The user enters a US city name and the app displays a 5-day weather forecast in a table with weather condition icons. Data is sourced from the National Weather Service (NWS) public API (api.weather.gov) and the US Census Geocoding API. The app is served locally via a PowerShell HTTP server on localhost:8080.
+A simple front-end weather application built with HTML and JavaScript. The user enters a US city name and the app displays a 5-day weather forecast in a table with weather condition icons. Data is sourced from the Nominatim geocoding API (OpenStreetMap) for city coordinates and the National Weather Service (NWS) public API (api.weather.gov) for forecast data. The app is served locally via a PowerShell HTTP server on localhost:8080.
 
 ## Glossary
 
